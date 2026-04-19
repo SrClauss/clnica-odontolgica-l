@@ -2,6 +2,13 @@ import { useState } from 'react'
 import { Palette, WhatsappLogo, Tooth, Smiley, Sparkle, Heart, BabyCarriage, Check, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { motion, AnimatePresence } from 'framer-motion'
+import Hero1 from '@/assets/images/Hero1.png'
+import ortodontiaImg from '@/assets/images/ortodontia.png'
+import implantodontiaImg from '@/assets/images/implantodontia.png'
+import dentisticaImg from '@/assets/images/Dentistica.png'
+import endodontiaImg from '@/assets/images/endodontia.png'
+import odontopediatriaImg from '@/assets/images/odontopediatria.png'
+import odontopediatria2Img from '@/assets/images/odontopediatria2.webp'
 
 type ThemeId = 'bento' | 'glass' | 'minimal' | 'neuro' | 'brutal' | 'corporate' | 'organic'
 
@@ -136,49 +143,49 @@ const services = [
     icon: Tooth,
     title: 'Ortodontia',
     description: 'Alinhamento invisível e aparelhos modernos. Recupere a estética e a função mastigatória com discrição.',
-    image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop',
+    image: ortodontiaImg,
   },
   {
     icon: Sparkle,
     title: 'Implantodontia',
     description: 'A solução definitiva para a perda de dentes. Implantes de alta tecnologia com recuperação rápida e segura.',
-    image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop',
+    image: implantodontiaImg,
   },
   {
     icon: Smiley,
     title: 'Dentística',
     description: 'A arte de restaurar sorrisos. Clareamentos, facetas e resinas que devolvem o brilho natural dos seus dentes.',
-    image: 'https://images.unsplash.com/photo-1609840114035-3c981c8ab8dc?w=800&auto=format&fit=crop',
+    image: dentisticaImg,
   },
   {
     icon: Heart,
     title: 'Endodontia',
     description: 'Tratamento de canal humanizado. Tecnologia de ponta para eliminar a dor e preservar seu dente natural.',
-    image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&auto=format&fit=crop',
+    image: endodontiaImg,
   },
   {
     icon: BabyCarriage,
     title: 'Odontopediatria',
     description: 'A primeira experiência precisa ser mágica. Cuidado lúdico e especializado para os pequenos crescerem com sorrisos saudáveis.',
-    image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop',
+    image: odontopediatriaImg,
   },
 ]
 
 const galleryImages = [
   {
-    url: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&auto=format&fit=crop',
+    url: Hero1,
     alt: 'Consultório moderno',
   },
   {
-    url: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&auto=format&fit=crop',
+    url: ortodontiaImg,
     alt: 'Equipamentos de ponta',
   },
   {
-    url: 'https://images.unsplash.com/photo-1609840114035-3c981c8ab8dc?w=1200&auto=format&fit=crop',
+    url: implantodontiaImg,
     alt: 'Ambiente acolhedor',
   },
   {
-    url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&auto=format&fit=crop',
+    url: odontopediatria2Img,
     alt: 'Atendimento especializado',
   },
 ]
