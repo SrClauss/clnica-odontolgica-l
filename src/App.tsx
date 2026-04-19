@@ -136,26 +136,50 @@ const services = [
     icon: Tooth,
     title: 'Ortodontia',
     description: 'Alinhamento invisível e aparelhos modernos. Recupere a estética e a função mastigatória com discrição.',
+    image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop',
   },
   {
     icon: Sparkle,
     title: 'Implantodontia',
     description: 'A solução definitiva para a perda de dentes. Implantes de alta tecnologia com recuperação rápida e segura.',
+    image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop',
   },
   {
     icon: Smiley,
     title: 'Dentística',
     description: 'A arte de restaurar sorrisos. Clareamentos, facetas e resinas que devolvem o brilho natural dos seus dentes.',
+    image: 'https://images.unsplash.com/photo-1609840114035-3c981c8ab8dc?w=800&auto=format&fit=crop',
   },
   {
     icon: Heart,
     title: 'Endodontia',
     description: 'Tratamento de canal humanizado. Tecnologia de ponta para eliminar a dor e preservar seu dente natural.',
+    image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&auto=format&fit=crop',
   },
   {
     icon: BabyCarriage,
     title: 'Odontopediatria',
     description: 'A primeira experiência precisa ser mágica. Cuidado lúdico e especializado para os pequenos crescerem com sorrisos saudáveis.',
+    image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop',
+  },
+]
+
+const galleryImages = [
+  {
+    url: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&auto=format&fit=crop',
+    alt: 'Consultório moderno',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&auto=format&fit=crop',
+    alt: 'Equipamentos de ponta',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1609840114035-3c981c8ab8dc?w=1200&auto=format&fit=crop',
+    alt: 'Ambiente acolhedor',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&auto=format&fit=crop',
+    alt: 'Atendimento especializado',
   },
 ]
 
@@ -372,6 +396,14 @@ function App() {
                   viewport={{ once: true }}
                 >
                   <ServiceCard className={activeTheme === 'neuro' ? theme.cardClass : theme.cardClass}>
+                    <div className="relative overflow-hidden rounded-xl mb-4">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    </div>
                     <IconWrapper className={activeTheme !== 'neuro' ? theme.iconWrapperClass : ''}>
                       <service.icon
                         size={32}
@@ -465,6 +497,75 @@ function App() {
                 )
               })}
             </motion.div>
+          </div>
+        </div>
+      </div>
+
+      <div className={theme.sectionClass}>
+        {theme.backgroundPattern && activeTheme === 'glass' && (
+          <div className={`absolute inset-0 ${theme.backgroundPattern} -z-10`} />
+        )}
+        <div className={theme.containerClass}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className={`${theme.titleClass} text-4xl md:text-5xl mb-4`}>
+              Nossa Estrutura
+            </h2>
+            <p className={`${theme.subtitleClass} text-lg md:text-xl max-w-3xl mx-auto`}>
+              Conheça nosso ambiente moderno e acolhedor
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {galleryImages.map((image, index) => {
+              const ImageCard = activeTheme === 'neuro' ? NeuroCard : 'div'
+              
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <ImageCard
+                    className={
+                      activeTheme === 'neuro'
+                        ? `${theme.cardClass} p-0 overflow-hidden`
+                        : activeTheme === 'glass'
+                        ? 'backdrop-blur-xl bg-white/20 rounded-3xl p-0 border border-white/50 shadow-2xl overflow-hidden'
+                        : activeTheme === 'brutal'
+                        ? 'bg-white rounded-none border-4 border-black overflow-hidden hover:translate-x-1 hover:translate-y-1 transition-transform duration-150'
+                        : 'bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300'
+                    }
+                  >
+                    <div className="relative overflow-hidden group">
+                      <img
+                        src={image.url}
+                        alt={image.alt}
+                        className="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className={`absolute inset-0 bg-gradient-to-t ${
+                        activeTheme === 'brutal' 
+                          ? 'from-black via-black/50 to-transparent'
+                          : activeTheme === 'corporate'
+                          ? 'from-[oklch(0.30_0.10_240)] via-[oklch(0.30_0.10_240)]/50 to-transparent'
+                          : 'from-black/60 via-black/30 to-transparent'
+                      } opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6`}>
+                        <p className={`${theme.titleClass} text-white text-xl`}>
+                          {image.alt}
+                        </p>
+                      </div>
+                    </div>
+                  </ImageCard>
+                </motion.div>
+              )
+            })}
           </div>
         </div>
       </div>
